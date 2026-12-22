@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "ThatGame Factories",
+  "Category": "Catalyst",
+  "CanContainContent": true,
+  "Plugins": [
+    {
+      "Name": "CatalystCrafting",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "ThatGameFactories",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

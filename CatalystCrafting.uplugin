@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "Catalyst Crafting",
+  "Category": "Catalyst",
+  "CanContainContent": true,
+  "Plugins": [
+    {
+      "Name": "AscentCombatFramework",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "CatalystCrafting",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
