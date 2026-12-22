@@ -1,14 +1,13 @@
 #include "TGFinisher.h"
 #include "Engine/StaticMesh.h"
-#include "UObject/ConstructorHelpers.h"
 
 void FTGFinisher::Assemble(AACFStorage& Host) const
 {
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> Drum(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    auto* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+    auto* Drum = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
     auto Part = [&](FName Name, FVector At, FVector Size, bool bRoller = false)
     {
-        AddPart(Host, Name, bRoller ? Drum.Object : Cube.Object, At, Size / 100.,
+        AddPart(Host, Name, bRoller ? Drum : Cube, At, Size / 100.,
             bRoller ? FRotator(0., 0., 90.) : FRotator::ZeroRotator);
     };
     Part(TEXT("Plinth"), {0,0,5}, {93,74,10});
